@@ -1,0 +1,205 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "a5ce3f887644b866cee0",
+  "position": {
+    "x": 40,
+    "y": 594,
+    "z": 12000,
+    "height": 406,
+    "width": 1840,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "METHODOLOGY",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#F5B942",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Power Query: column names trimmed, expected columns kept, text cleaned (trim and remove hidden characters), data types set, empty rows and exact duplicates removed. Original granularity kept (one row per year, month, country-year and profile group). Nulls are kept as nulls.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Model: star schema. Dim_Year links to yearly, monthly, country and event data; Dim_Month links to monthly data; Dim_Country links to country data. All relationships are one-to-many and single-direction. Measures sit in a dedicated _Measures table, grouped into folders.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Calculations: average stay is weighted by arrivals; hotel occupancy is averaged over years with a published rate; country figures always use one year at a time (2025 by default) so years are never added together; shares are calculated from totals, never averaged.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- Events: dates and descriptions come from the external sources listed above. The change in arrivals shown next to each event is calculated from the dataset. The dashboard shows what happened at the same time; it does not claim that an event caused the change.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "- No figures were invented or estimated: no monthly data before 2015, no country data outside 2018, 2024 and 2025, and no 2024-2025 occupancy.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152033'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

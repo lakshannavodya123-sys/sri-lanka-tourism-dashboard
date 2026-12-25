@@ -1,0 +1,1555 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "_Measures",
+        "lineageTag": "3cc829fe-ed02-4593-a3ff-a9aac3315109",
+        "columns": [
+          {
+            "name": "Measure Table",
+            "dataType": "string",
+            "sourceColumn": "Measure Table",
+            "lineageTag": "474dc8a8-191b-4e01-bbf5-786c210646c1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [Measure Table = text], {})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Total Tourist Arrivals",
+            "expression": "SUM ( Yearly_Summary[Tourist_Arrivals] )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "09d99aaf-fad6-4831-afe5-8a4f44108afa",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Total Tourism Earnings (USD Mn)",
+            "expression": "SUM ( Yearly_Summary[Tourism_Earnings_USD_Mn] )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "1f699562-ac58-4752-841d-913fff45931d",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average Length of Stay",
+            "expression": "-- weighted by arrivals so a year with more visitors counts more\nDIVIDE (\n    SUMX ( Yearly_Summary, Yearly_Summary[Tourist_Arrivals] * Yearly_Summary[Avg_Stay_Nights] ),\n    SUMX ( FILTER ( Yearly_Summary, NOT ISBLANK ( Yearly_Summary[Avg_Stay_Nights] ) ), Yearly_Summary[Tourist_Arrivals] )\n)",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "f66381ac-11fc-4f17-af9e-2c5bd09dae86",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Average Hotel Occupancy",
+            "expression": "-- simple average of the years that have a published rate (2024-2025 are blank, not zero)\nDIVIDE ( AVERAGE ( Yearly_Summary[Hotel_Occupancy_Pct] ), 100 )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "4d239a61-8109-4142-b3c2-771625fce496",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Hotel Occupancy Rate",
+            "expression": "DIVIDE ( SUM ( Yearly_Summary[Hotel_Occupancy_Pct] ), 100 )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "669c35e4-3b91-466f-a35e-ee5385e0ed8b",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Previous Year Arrivals",
+            "expression": "VAR _yr = MAX ( Dim_Year[Year] )\nRETURN\n    IF ( HASONEVALUE ( Dim_Year[Year] ),\n         CALCULATE ( [Total Tourist Arrivals], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = _yr - 1 ) )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "4407d7f3-6247-4de7-b520-6911d5bc534d",
+            "formatString": "#,0"
+          },
+          {
+            "name": "YoY Arrival Growth",
+            "expression": "VAR _py = [Previous Year Arrivals]\nRETURN\n    IF ( NOT ISBLANK ( _py ), [Total Tourist Arrivals] - _py )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "f57f41b1-3294-4b9d-8844-84fdad43a539",
+            "formatString": "+#,0;-#,0;0"
+          },
+          {
+            "name": "YoY Growth %",
+            "expression": "DIVIDE ( [YoY Arrival Growth], [Previous Year Arrivals] )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "42a6ba41-0247-45db-a9d4-df32d5cfb294",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Arrivals 2018",
+            "expression": "CALCULATE ( [Total Tourist Arrivals], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = 2018 )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "5aa50c41-d00a-4c5e-9f74-5b57ef9a1af2",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Selected Year",
+            "expression": "SELECTEDVALUE ( Dim_Year[Year] )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "c11e360e-77d2-4d9b-86e1-200b23494614",
+            "formatString": "0"
+          },
+          {
+            "name": "YoY Colour",
+            "expression": "IF ( [YoY Growth %] < 0, \"#EF5D5D\", \"#14B8A6\" )",
+            "displayFolder": "1 Arrivals and Value",
+            "lineageTag": "1102833f-46c0-4584-bfca-d1d975af26f6"
+          },
+          {
+            "name": "Period Start",
+            "expression": "MINX ( ALLSELECTED ( Dim_Year[Year] ), Dim_Year[Year] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "b3b04714-3c9d-4bd6-b478-bdb749f53c76",
+            "formatString": "0"
+          },
+          {
+            "name": "Period End",
+            "expression": "MAXX ( ALLSELECTED ( Dim_Year[Year] ), Dim_Year[Year] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "daf6da1e-320f-47a8-9755-690cc2e1fff6",
+            "formatString": "0"
+          },
+          {
+            "name": "Period Label",
+            "expression": "FORMAT ( [Period Start], \"0\" ) & \"-\" & FORMAT ( [Period End], \"0\" )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "a5baacf3-2ceb-4007-a7eb-d6a3037d8200"
+          },
+          {
+            "name": "Period Start Arrivals",
+            "expression": "VAR _s = [Period Start]\nRETURN CALCULATE ( [Total Tourist Arrivals], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = _s )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "55b020aa-ffbf-4035-ba75-ff4fbbe83b93",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Period End Arrivals",
+            "expression": "VAR _e = [Period End]\nRETURN CALCULATE ( [Total Tourist Arrivals], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = _e )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "26d8457e-b76b-4b4f-9e05-529a74f2cc7b",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Period Change %",
+            "expression": "DIVIDE ( [Period End Arrivals] - [Period Start Arrivals], [Period Start Arrivals] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "068920dc-4c83-41e7-b098-2b5a83187024",
+            "formatString": "+0%;-0%;0%"
+          },
+          {
+            "name": "Highest Arrival Year",
+            "expression": "MAXX ( TOPN ( 1, ALLSELECTED ( Dim_Year[Year] ), [Total Tourist Arrivals], DESC ), Dim_Year[Year] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "3138db6d-0618-40cb-9e6d-b53e4bf1ea1c",
+            "formatString": "0"
+          },
+          {
+            "name": "Highest Year Arrivals",
+            "expression": "MAXX ( ALLSELECTED ( Dim_Year[Year] ), [Total Tourist Arrivals] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "c0d01a1c-3ab1-4641-841d-df4eb2689896",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Lowest Arrival Year",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALLSELECTED ( Dim_Year[Year] ), [Total Tourist Arrivals] > 0 ), [Total Tourist Arrivals], ASC ),\n    Dim_Year[Year]\n)",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "43bfcb30-5c52-4733-95a9-a4f3a9d2d7b0",
+            "formatString": "0"
+          },
+          {
+            "name": "Lowest Year Arrivals",
+            "expression": "MINX ( FILTER ( ALLSELECTED ( Dim_Year[Year] ), [Total Tourist Arrivals] > 0 ), [Total Tourist Arrivals] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "871b54e9-f1c8-449c-b978-731881aea587",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Strongest Growth Year",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALLSELECTED ( Dim_Year[Year] ), NOT ISBLANK ( [YoY Growth %] ) ), [YoY Growth %], DESC ),\n    Dim_Year[Year]\n)",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "4da1daab-a7ce-4964-9336-378394b863ae",
+            "formatString": "0"
+          },
+          {
+            "name": "Strongest Growth %",
+            "expression": "MAXX ( FILTER ( ALLSELECTED ( Dim_Year[Year] ), NOT ISBLANK ( [YoY Growth %] ) ), [YoY Growth %] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "86248e83-a82f-40d1-8abc-6a20916eb044",
+            "formatString": "+0.0%"
+          },
+          {
+            "name": "Largest Decline Year",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALLSELECTED ( Dim_Year[Year] ), NOT ISBLANK ( [YoY Growth %] ) ), [YoY Growth %], ASC ),\n    Dim_Year[Year]\n)",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "908103c0-cb69-407a-ba92-9b3b60efa53a",
+            "formatString": "0"
+          },
+          {
+            "name": "Largest Decline %",
+            "expression": "MINX ( FILTER ( ALLSELECTED ( Dim_Year[Year] ), NOT ISBLANK ( [YoY Growth %] ) ), [YoY Growth %] )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "7aec0d87-3323-450b-b6ad-af8bbab0e6ac",
+            "formatString": "+0.0%;-0.0%"
+          },
+          {
+            "name": "Longest Growth Run",
+            "expression": "-- longest run of consecutive years with year-on-year growth inside the selected period\nVAR _years = ADDCOLUMNS ( ALLSELECTED ( Dim_Year[Year] ), \"@g\", [YoY Growth %] )\nVAR _first = MINX ( _years, Dim_Year[Year] )\nVAR _runs =\n    ADDCOLUMNS (\n        FILTER ( _years, [@g] > 0 ),\n        \"@start\",\n            VAR _y = Dim_Year[Year]\n            VAR _lastBreak = MAXX ( FILTER ( _years, Dim_Year[Year] <= _y && NOT ( [@g] > 0 ) ), Dim_Year[Year] )\n            RETURN COALESCE ( _lastBreak, _first - 1 ) + 1\n    )\nVAR _best = TOPN ( 1, ADDCOLUMNS ( _runs, \"@len\", Dim_Year[Year] - [@start] + 1 ), [@len], DESC, Dim_Year[Year], ASC )\nVAR _s = MAXX ( _best, [@start] )\nVAR _e = MAXX ( _best, Dim_Year[Year] )\nVAR _len = MAXX ( _best, [@len] )\nRETURN\n    IF ( NOT ISBLANK ( _len ),\n         \"Longest growth period: \" & _s & \"-\" & _e & \" (\" & _len & \" consecutive years of rising arrivals).\" )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "824a44a2-1a61-49b1-86f7-cccd9172dbda"
+          },
+          {
+            "name": "Recovery Note",
+            "expression": "VAR _e = [Period End]\nVAR _peak = [Arrivals 2018]\nVAR _back =\n    MINX ( FILTER ( ALLSELECTED ( Dim_Year[Year] ), Dim_Year[Year] > 2018 && [Total Tourist Arrivals] >= _peak ), Dim_Year[Year] )\nRETURN\n    SWITCH (\n        TRUE (),\n        _e <= 2018, BLANK (),\n        NOT ISBLANK ( _back ), \"Recovery: after falling from 2019, arrivals returned above the 2018 level (\" & FORMAT ( _peak, \"#,0\" ) & \") in \" & _back & \".\",\n        \"Recovery: within the selected years, arrivals had not yet returned to the 2018 level (\" & FORMAT ( _peak, \"#,0\" ) & \").\"\n    )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "6f13de6b-f26a-4bac-9df1-f8c206c589eb"
+          },
+          {
+            "name": "Narrative 1",
+            "expression": "\"Between \" & [Period Start] & \" and \" & [Period End] & \", annual arrivals went from \"\n    & FORMAT ( [Period Start Arrivals], \"#,0\" ) & \" to \" & FORMAT ( [Period End Arrivals], \"#,0\" )\n    & \" (\" & FORMAT ( [Period Change %], \"+0%;-0%\" ) & \").\"",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "e59448a4-244e-4ed4-95da-690fde7459c7"
+          },
+          {
+            "name": "Narrative 2",
+            "expression": "\"Highest year: \" & [Highest Arrival Year] & \" (\" & FORMAT ( [Highest Year Arrivals], \"#,0\" ) & \" arrivals).   Lowest year: \"\n    & [Lowest Arrival Year] & \" (\" & FORMAT ( [Lowest Year Arrivals], \"#,0\" ) & \").\"",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "1981f7eb-c1b7-4bc5-b38b-bace63bea111"
+          },
+          {
+            "name": "Narrative 3",
+            "expression": "IF ( NOT ISBLANK ( [Strongest Growth %] ),\n     \"Strongest annual growth: \" & [Strongest Growth Year] & \" (\" & FORMAT ( [Strongest Growth %], \"+0.0%\" ) & \").   Largest annual decline: \"\n         & [Largest Decline Year] & \" (\" & FORMAT ( [Largest Decline %], \"+0.0%;-0.0%\" ) & \").\" )",
+            "displayFolder": "2 Story Insights",
+            "lineageTag": "968c45e9-9101-4632-b3ba-206957c52205"
+          },
+          {
+            "name": "Event Marker",
+            "expression": "IF ( HASONEVALUE ( Dim_Year[Year] ) && NOT ISEMPTY ( Events ), [Total Tourist Arrivals] )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "97e01fb6-4fbd-4fff-a453-bd306c2b98b6",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Event Name",
+            "expression": "CONCATENATEX ( Events, Events[Event], \"; \" )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "bf037258-fabf-4af6-98f8-83afcfee786c"
+          },
+          {
+            "name": "Event Date",
+            "expression": "CONCATENATEX ( Events, Events[Event_Date], \"; \" )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "810c0851-157f-472c-9a55-2478eb1141ac"
+          },
+          {
+            "name": "Event Source",
+            "expression": "CONCATENATEX ( Events, Events[Source] & \" (\" & Events[Published] & \")\", \"; \" )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "444f6d8b-fa26-43be-94b2-cb7d952f572e"
+          },
+          {
+            "name": "Event Year Change %",
+            "expression": "CALCULATE ( [YoY Growth %], TREATAS ( VALUES ( Events[Year] ), Dim_Year[Year] ) )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "db515347-8c69-4f11-82b9-1d5fc48b7236",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Event Next Year Change %",
+            "expression": "VAR _y = SELECTEDVALUE ( Events[Year] )\nRETURN CALCULATE ( [YoY Growth %], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = _y + 1 )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "30c87aa2-ba1b-451d-94f5-40d2f2717661",
+            "formatString": "+0.0%;-0.0%;0.0%"
+          },
+          {
+            "name": "Observed in Dataset",
+            "expression": "VAR _y = SELECTEDVALUE ( Events[Year] )\nVAR _a = [Event Year Change %]\nVAR _b = [Event Next Year Change %]\nRETURN\n    IF ( NOT ISBLANK ( _y ),\n         \"Arrivals \" & FORMAT ( _a, \"+0.0%;-0.0%\" ) & \" in \" & _y\n             & IF ( NOT ISBLANK ( _b ), \" and \" & FORMAT ( _b, \"+0.0%;-0.0%\" ) & \" in \" & ( _y + 1 ), \"\" ) )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "7aaf5b81-67a3-4de5-b209-8665435cbc8d"
+          },
+          {
+            "name": "Event Colour",
+            "expression": "IF ( [Event Year Change %] < 0, \"#EF5D5D\", \"#14B8A6\" )",
+            "displayFolder": "3 Historical Events",
+            "lineageTag": "ededeca9-ae28-479a-9347-910191da2a6b"
+          },
+          {
+            "name": "Monthly Tourist Arrivals",
+            "expression": "SUM ( Monthly_Arrivals[Tourist_Arrivals] )",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "a1da3de8-5141-4bd1-9bca-e44322b0afe3",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Average Monthly Arrivals",
+            "expression": "-- average of monthly totals (each year-month counted once)\nAVERAGEX ( SUMMARIZE ( Monthly_Arrivals, Monthly_Arrivals[Year], Monthly_Arrivals[Month_No] ), [Monthly Tourist Arrivals] )",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "21178e97-e987-4d34-a83c-6752b8781094",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Peak Month",
+            "expression": "MAXX ( TOPN ( 1, ALL ( Dim_Month[Month_Name], Dim_Month[Month_No] ), [Average Monthly Arrivals], DESC ), Dim_Month[Month_Name] )",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "0d7d4b09-4f4a-4b8c-a94d-3b7d62d6132b"
+          },
+          {
+            "name": "Lowest Month",
+            "expression": "MAXX ( TOPN ( 1, ALL ( Dim_Month[Month_Name], Dim_Month[Month_No] ), [Average Monthly Arrivals], ASC ), Dim_Month[Month_Name] )",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "a0c6c0be-01f4-4311-a252-9b3ccd1d32ed"
+          },
+          {
+            "name": "Peak Season Share %",
+            "expression": "-- share of arrivals in December-March, the busiest months in the data\nDIVIDE (\n    CALCULATE ( [Monthly Tourist Arrivals], Dim_Month[Month_No] IN { 12, 1, 2, 3 } ),\n    CALCULATE ( [Monthly Tourist Arrivals], REMOVEFILTERS ( Dim_Month ) )\n)",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "e3ccdc37-dd7b-4d93-859d-8d0a127e4b40",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Month Colour",
+            "expression": "VAR _r = RANKX ( ALL ( Dim_Month[Month_Name], Dim_Month[Month_No] ), [Average Monthly Arrivals], , DESC )\nRETURN SWITCH ( TRUE (), _r <= 3, \"#F5B942\", _r >= 10, \"#7C8DA6\", \"#14B8A6\" )",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "affe6a71-1a85-48ef-99e6-73a5c2b369fe"
+          },
+          {
+            "name": "Monthly Arrivals (Comparison)",
+            "expression": "-- selected years, or 2018 / 2024 / 2025 when no year is selected\nIF (\n    ISFILTERED ( Monthly_Arrivals[Year] ),\n    [Monthly Tourist Arrivals],\n    IF ( SELECTEDVALUE ( Dim_Year[Year] ) IN { 2018, 2024, 2025 }, [Monthly Tourist Arrivals] )\n)",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "13cf26fc-1b39-4182-a3e9-1c7ea1066eff",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Seasonal Share 2015-2018 %",
+            "expression": "DIVIDE (\n    CALCULATE ( [Monthly Tourist Arrivals], REMOVEFILTERS ( Monthly_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n                Monthly_Arrivals[Year] IN { 2015, 2016, 2017, 2018 } ),\n    CALCULATE ( [Monthly Tourist Arrivals], REMOVEFILTERS ( Monthly_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n                REMOVEFILTERS ( Dim_Month ), Monthly_Arrivals[Year] IN { 2015, 2016, 2017, 2018 } )\n)",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "d8211fb1-112a-44a5-a63f-d6a6b448120e",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Seasonal Share 2023-2025 %",
+            "expression": "DIVIDE (\n    CALCULATE ( [Monthly Tourist Arrivals], REMOVEFILTERS ( Monthly_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n                Monthly_Arrivals[Year] IN { 2023, 2024, 2025 } ),\n    CALCULATE ( [Monthly Tourist Arrivals], REMOVEFILTERS ( Monthly_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n                REMOVEFILTERS ( Dim_Month ), Monthly_Arrivals[Year] IN { 2023, 2024, 2025 } )\n)",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "17338b7d-7323-4c64-bbf1-c8b3a800175f",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Monthly Years Label",
+            "expression": "IF ( ISFILTERED ( Monthly_Arrivals[Year] ),\n     CONCATENATEX ( VALUES ( Monthly_Arrivals[Year] ), Monthly_Arrivals[Year], \", \", Monthly_Arrivals[Year], ASC ),\n     \"2015-2025\" )",
+            "displayFolder": "4 Seasonality",
+            "lineageTag": "3ad1f3f0-c5ef-4d7b-8d1a-e6bd3b4a1469"
+          },
+          {
+            "name": "Selected Market Year",
+            "expression": "IF ( ISFILTERED ( Country_Arrivals[Year] ), MAX ( Country_Arrivals[Year] ), 2025 )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "1910835d-af10-40d6-b032-9967713364b5",
+            "formatString": "0"
+          },
+          {
+            "name": "Country Arrivals",
+            "expression": "-- arrivals in the selected year (2025 when no year is selected); never mixes years\nVAR _yr = [Selected Market Year]\nRETURN\n    CALCULATE ( SUM ( Country_Arrivals[Tourist_Arrivals] ), REMOVEFILTERS ( Country_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n                Country_Arrivals[Year] = _yr )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "f4ceae02-80c6-4fea-bce4-8b68807890c0",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Listed Country Arrivals",
+            "expression": "CALCULATE ( [Country Arrivals], KEEPFILTERS ( Dim_Country[Country] <> \"Other countries\" ) )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "448db758-dd8a-4162-b1ea-d0aad3c0a879",
+            "formatString": "#,0"
+          },
+          {
+            "name": "All Recorded Arrivals",
+            "expression": "CALCULATE ( [Country Arrivals], REMOVEFILTERS ( Dim_Country ), REMOVEFILTERS ( Country_Arrivals[Country] ), REMOVEFILTERS ( Country_Arrivals[Region] ) )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "fcc3d418-fda8-4f07-9bc7-6a676fcacc8a",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Country Contribution %",
+            "expression": "DIVIDE ( [Country Arrivals], [All Recorded Arrivals] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "1dc5929f-e9c1-4ea9-8f48-26b06131f865",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Regional Contribution %",
+            "expression": "DIVIDE ( [Country Arrivals], [All Recorded Arrivals] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "ad34788d-ed75-40ac-b074-5995ca2bff3a",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Listed Countries Arrivals Total",
+            "expression": "CALCULATE ( [Listed Country Arrivals], REMOVEFILTERS ( Dim_Country ) )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "d29b8919-eeb2-4227-9273-7e2c6af210f9",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Listed Countries Coverage %",
+            "expression": "DIVIDE ( [Listed Countries Arrivals Total], [All Recorded Arrivals] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "c7782dc0-74b6-4a38-b433-0980a3f6f67d",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Top 5 Source Market Contribution %",
+            "expression": "VAR _top5 =\n    CALCULATETABLE (\n        TOPN ( 5, FILTER ( VALUES ( Dim_Country[Country] ), Dim_Country[Country] <> \"Other countries\" ), [Country Arrivals], DESC ),\n        REMOVEFILTERS ( Dim_Country )\n    )\nRETURN\n    DIVIDE ( CALCULATE ( SUMX ( _top5, [Country Arrivals] ), REMOVEFILTERS ( Dim_Country ) ), [All Recorded Arrivals] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "b5ddd92d-b05b-428c-998a-36c41d633ffd",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Largest Source Market",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALL ( Dim_Country[Country] ), Dim_Country[Country] <> \"Other countries\" ), [Country Arrivals], DESC ),\n    Dim_Country[Country]\n)",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "aff70ab0-0734-4efa-bcd5-f2e998ff6f78"
+          },
+          {
+            "name": "Leading Source Region",
+            "expression": "MAXX ( TOPN ( 1, FILTER ( ALL ( Dim_Country[Region] ), Dim_Country[Region] <> \"Other\" ), [Country Arrivals], DESC ), Dim_Country[Region] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "3c55da3d-34db-4817-b61b-75c6f16a4821"
+          },
+          {
+            "name": "Country Rank",
+            "expression": "IF (\n    HASONEVALUE ( Dim_Country[Country] ) && [Listed Country Arrivals] > 0,\n    RANKX ( FILTER ( ALL ( Dim_Country[Country] ), Dim_Country[Country] <> \"Other countries\" ), [Country Arrivals], , DESC, DENSE )\n)",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "2355b97d-da45-4887-9fe5-1c8f359d39ad",
+            "formatString": "0"
+          },
+          {
+            "name": "Top 10 Country Arrivals",
+            "expression": "VAR _r = [Country Rank]\nRETURN IF ( NOT ISBLANK ( _r ) && _r <= 10, [Listed Country Arrivals] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "5e69d537-2c0e-4cf0-b18e-77aab8f4ad64",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Top 10 Arrivals by Year",
+            "expression": "-- arrivals in each available year for the top 10 countries of the selected year\nVAR _r = [Country Rank]\nRETURN\n    IF ( NOT ISBLANK ( _r ) && _r <= 10,\n         CALCULATE ( SUM ( Country_Arrivals[Tourist_Arrivals] ), REMOVEFILTERS ( Country_Arrivals[Year] ) ) )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "79de556c-a35e-4949-8a79-8cd39384541a",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Country Arrivals 2018",
+            "expression": "CALCULATE ( SUM ( Country_Arrivals[Tourist_Arrivals] ), REMOVEFILTERS ( Country_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n            Country_Arrivals[Year] = 2018 )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "975201c1-ed17-4718-a692-5f2c5f4f360d",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Contribution 2018 %",
+            "expression": "DIVIDE (\n    [Country Arrivals 2018],\n    CALCULATE ( [Country Arrivals 2018], REMOVEFILTERS ( Dim_Country ), REMOVEFILTERS ( Country_Arrivals[Country] ),\n                REMOVEFILTERS ( Country_Arrivals[Region] ) )\n)",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "a934a466-d966-4de6-b89d-60bffd8b87f8",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Country Arrivals 2024",
+            "expression": "CALCULATE ( SUM ( Country_Arrivals[Tourist_Arrivals] ), REMOVEFILTERS ( Country_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n            Country_Arrivals[Year] = 2024 )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "e43619ba-2007-4d03-80ff-084c2974aee1",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Contribution 2024 %",
+            "expression": "DIVIDE (\n    [Country Arrivals 2024],\n    CALCULATE ( [Country Arrivals 2024], REMOVEFILTERS ( Dim_Country ), REMOVEFILTERS ( Country_Arrivals[Country] ),\n                REMOVEFILTERS ( Country_Arrivals[Region] ) )\n)",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "76fbbf0a-fe6d-4368-9fd4-f1132d2779a1",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Country Arrivals 2025",
+            "expression": "CALCULATE ( SUM ( Country_Arrivals[Tourist_Arrivals] ), REMOVEFILTERS ( Country_Arrivals[Year] ), REMOVEFILTERS ( Dim_Year ),\n            Country_Arrivals[Year] = 2025 )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "a3d24138-e1a7-42f4-a94f-85484647bcb4",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Contribution 2025 %",
+            "expression": "DIVIDE (\n    [Country Arrivals 2025],\n    CALCULATE ( [Country Arrivals 2025], REMOVEFILTERS ( Dim_Country ), REMOVEFILTERS ( Country_Arrivals[Country] ),\n                REMOVEFILTERS ( Country_Arrivals[Region] ) )\n)",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "869c94fd-3849-4415-897a-416feeba462f",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Contribution Change 2018-2025 (pts)",
+            "expression": "( [Contribution 2025 %] - [Contribution 2018 %] ) * 100",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "c240c5eb-0859-4992-8afc-bd7a98617b7d",
+            "formatString": "+0.0\" pts\";-0.0\" pts\";0.0\" pts\""
+          },
+          {
+            "name": "Contribution Change Colour",
+            "expression": "IF ( [Contribution Change 2018-2025 (pts)] < 0, \"#EF5D5D\", \"#14B8A6\" )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "6a7431aa-19bc-42ee-b500-fc392bd32c58"
+          },
+          {
+            "name": "Country Name",
+            "expression": "SELECTEDVALUE ( Dim_Country[Country] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "81d9da0e-342b-4010-911c-b0416348cc97"
+          },
+          {
+            "name": "Country Region",
+            "expression": "SELECTEDVALUE ( Dim_Country[Region] )",
+            "displayFolder": "5 Source Markets",
+            "lineageTag": "3a518604-db14-4f89-a6d8-5275f8099d74"
+          },
+          {
+            "name": "Visitor Arrivals",
+            "expression": "SUM ( Visitor_Profile_2025[Tourist_Arrivals] )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "6c53cf86-14ec-48c5-92ec-3fc7cbe18dc9",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Visitor Share %",
+            "expression": "DIVIDE ( [Visitor Arrivals], CALCULATE ( [Visitor Arrivals], ALLEXCEPT ( Visitor_Profile_2025, Visitor_Profile_2025[Category] ) ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "a26fd27a-e8fb-48da-8bde-435e4c501fdc",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Visitor Distribution by Age",
+            "expression": "CALCULATE ( [Visitor Share %], KEEPFILTERS ( Visitor_Profile_2025[Category] = \"Age Group\" ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "de0b0bc8-6fe0-4e9e-a2c2-204b17b176ee",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Visitor Distribution by Gender",
+            "expression": "CALCULATE ( [Visitor Share %], KEEPFILTERS ( Visitor_Profile_2025[Category] = \"Gender\" ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "aa52ae45-b3c2-4bd7-9808-b44ed7185ec9",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Visitor Distribution by Purpose",
+            "expression": "CALCULATE ( [Visitor Share %], KEEPFILTERS ( Visitor_Profile_2025[Category] = \"Purpose of Visit\" ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "79f6138c-3773-4257-a120-7e02a8f46c80",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Visitor Distribution by Region",
+            "expression": "CALCULATE ( [Visitor Share %], KEEPFILTERS ( Visitor_Profile_2025[Category] = \"Region\" ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "f6218a21-6063-4088-8e70-110ead1b2cdd",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Largest Visitor Age Group",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALL ( Visitor_Profile_2025 ), Visitor_Profile_2025[Category] = \"Age Group\" ), Visitor_Profile_2025[Tourist_Arrivals], DESC ),\n    Visitor_Profile_2025[Group]\n)",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "b46762fa-c196-47b0-9f1f-aa23b3de10f2"
+          },
+          {
+            "name": "Most Common Travel Purpose",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALL ( Visitor_Profile_2025 ), Visitor_Profile_2025[Category] = \"Purpose of Visit\" ), Visitor_Profile_2025[Tourist_Arrivals], DESC ),\n    Visitor_Profile_2025[Group]\n)",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "90a3e999-7b6d-44d2-a402-d9b216dcd99e"
+          },
+          {
+            "name": "Largest Contributing Region",
+            "expression": "MAXX (\n    TOPN ( 1, FILTER ( ALL ( Visitor_Profile_2025 ), Visitor_Profile_2025[Category] = \"Region\" ), Visitor_Profile_2025[Tourist_Arrivals], DESC ),\n    Visitor_Profile_2025[Group]\n)",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "d04caf26-3dfd-4fd4-8dfd-64ac617ade7f"
+          },
+          {
+            "name": "Gender Distribution",
+            "expression": "VAR _total = CALCULATE ( [Visitor Arrivals], REMOVEFILTERS ( Visitor_Profile_2025 ), Visitor_Profile_2025[Category] = \"Gender\" )\nVAR _male = CALCULATE ( [Visitor Arrivals], REMOVEFILTERS ( Visitor_Profile_2025 ), Visitor_Profile_2025[Category] = \"Gender\", Visitor_Profile_2025[Group] = \"Male\" )\nVAR _female = CALCULATE ( [Visitor Arrivals], REMOVEFILTERS ( Visitor_Profile_2025 ), Visitor_Profile_2025[Category] = \"Gender\", Visitor_Profile_2025[Group] = \"Female\" )\nRETURN \"Male \" & FORMAT ( DIVIDE ( _male, _total ), \"0.0%\" ) & \"  |  Female \" & FORMAT ( DIVIDE ( _female, _total ), \"0.0%\" )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "b2b6670f-b99a-45e0-a7e7-4ec670d4c3dd"
+          },
+          {
+            "name": "Average Stay by Purpose",
+            "expression": "CALCULATE ( AVERAGE ( Visitor_Profile_2025[Avg_Stay_Nights] ), KEEPFILTERS ( Visitor_Profile_2025[Category] = \"Purpose of Visit\" ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "9e56b691-95b3-4faa-9462-35f4f3e00d85",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Average Stay by Region",
+            "expression": "CALCULATE ( AVERAGE ( Visitor_Profile_2025[Avg_Stay_Nights] ), KEEPFILTERS ( Visitor_Profile_2025[Category] = \"Region\" ) )",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "816ef0f6-c853-4e96-bf2f-7de6bccd0740",
+            "formatString": "0.0"
+          },
+          {
+            "name": "Visitor Group Arrivals",
+            "expression": "[Visitor Arrivals]",
+            "displayFolder": "6 Visitor Profile",
+            "lineageTag": "9d1d4c3f-3c19-473e-a0b9-0e1755365860",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Title Arrivals Trend",
+            "expression": "\"Annual tourist arrivals, \" & [Period Label] & \"  (dots mark documented events)\"",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "dc983d9b-1649-4d4c-855d-b260c457049f"
+          },
+          {
+            "name": "Title Monthly Trend",
+            "expression": "\"Total monthly tourist arrivals, \" & [Monthly Years Label]",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "da0870b7-c706-4963-b462-8bf16e8f729c"
+          },
+          {
+            "name": "Title Monthly Average",
+            "expression": "\"Average arrivals by month, \" & [Monthly Years Label] & \"  (gold = 3 busiest, grey = 3 quietest)\"",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "3df4e00e-aa71-4246-8208-6aa403378682"
+          },
+          {
+            "name": "Title Heatmap",
+            "expression": "\"Monthly arrivals heatmap, \" & [Monthly Years Label]",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "33f7bf7f-93bd-4e0d-9d63-9117c044b37f"
+          },
+          {
+            "name": "Title Monthly Comparison",
+            "expression": "\"Year-on-year monthly comparison, \" & IF ( ISFILTERED ( Monthly_Arrivals[Year] ), [Monthly Years Label], \"2018 vs 2024 vs 2025\" )",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "c96bb217-28f9-415d-9fb3-0b91870b0044"
+          },
+          {
+            "name": "Title Top 10",
+            "expression": "\"Top 10 source countries, \" & [Selected Market Year]",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "089b88ba-7705-42bb-afb7-304ec70a8a4a"
+          },
+          {
+            "name": "Title Ranking",
+            "expression": "\"All 20 listed countries ranked by arrivals, \" & [Selected Market Year]",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "8e38c877-4c17-4666-a29f-ca1d865dc714"
+          },
+          {
+            "name": "Title Region",
+            "expression": "\"Regional contribution to arrivals, \" & [Selected Market Year]",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "46b4bb52-5611-40d9-afef-f0424c6c45d9"
+          },
+          {
+            "name": "Title Map",
+            "expression": "\"Where tourists come from, \" & [Selected Market Year] & \"  (bubble size = arrivals)\"",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "3b7bcf19-4bb2-46fa-a6a3-e3e28d078ef2"
+          },
+          {
+            "name": "Title Comparison",
+            "expression": "\"Top 10 countries of \" & [Selected Market Year] & \": arrivals in 2018, 2024 and 2025\"",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "53e1e136-4d2a-4cd2-afaa-5f8d29e457d4"
+          },
+          {
+            "name": "Title Contribution Change",
+            "expression": "\"Change in share of all arrivals, 2018 to 2025 (percentage points)\"",
+            "displayFolder": "7 Titles and Labels",
+            "lineageTag": "7adb278b-115e-4fc3-b33a-062d02f7707d"
+          },
+          {
+            "name": "Greeting",
+            "expression": "VAR _h = HOUR ( NOW () )\nVAR _g = SWITCH ( TRUE (), _h < 12, \"Good morning\", _h < 17, \"Good afternoon\", \"Good evening\" )\nRETURN _g & \"! Welcome to the Sri Lanka Tourism Dashboard\"",
+            "displayFolder": "8 Home Page",
+            "lineageTag": "47591e3a-83cd-4e55-a290-30fb17f82e98"
+          },
+          {
+            "name": "Today Label",
+            "expression": "FORMAT ( TODAY (), \"dddd, d mmmm yyyy\" )",
+            "displayFolder": "8 Home Page",
+            "lineageTag": "6a6e063f-8d1c-4dd0-a01d-805e254e0aec"
+          },
+          {
+            "name": "Arrivals 2025",
+            "expression": "CALCULATE ( [Total Tourist Arrivals], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = 2025 )",
+            "displayFolder": "8 Home Page",
+            "lineageTag": "c0ba16f8-f5ed-460b-9f5c-c3197e7bbab5",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Arrivals 1990",
+            "expression": "CALCULATE ( [Total Tourist Arrivals], REMOVEFILTERS ( Dim_Year ), Dim_Year[Year] = 1990 )",
+            "displayFolder": "8 Home Page",
+            "lineageTag": "f323a0dd-4c1f-4788-b67f-3d80ae684710",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Growth Since 1990 (x)",
+            "expression": "DIVIDE ( [Arrivals 2025], [Arrivals 1990] )",
+            "displayFolder": "8 Home Page",
+            "lineageTag": "bcc88757-350c-4ab9-a331-691e06464d32",
+            "formatString": "0.0\"x\""
+          }
+        ]
+      },
+      {
+        "name": "Yearly_Summary",
+        "lineageTag": "abd149b0-c751-4b75-91c8-482f6313ec1f",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "lineageTag": "d2701672-1214-4c9d-811c-693ee24a43a8",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Tourist_Arrivals",
+            "dataType": "int64",
+            "sourceColumn": "Tourist_Arrivals",
+            "lineageTag": "c068787b-1781-4d9e-8710-0609426a519a",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Tourism_Earnings_USD_Mn",
+            "dataType": "double",
+            "sourceColumn": "Tourism_Earnings_USD_Mn",
+            "lineageTag": "d4181015-53de-4848-8996-1a43b7046460",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0.0"
+          },
+          {
+            "name": "Avg_Stay_Nights",
+            "dataType": "double",
+            "sourceColumn": "Avg_Stay_Nights",
+            "lineageTag": "38e15d24-c5fa-4edf-9a15-1ed383f01ccd",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0.00"
+          },
+          {
+            "name": "Hotel_Occupancy_Pct",
+            "dataType": "double",
+            "sourceColumn": "Hotel_Occupancy_Pct",
+            "lineageTag": "74fc299a-4994-495a-accb-bda2e1064f87",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Yearly_Summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),",
+                "    Sheet = Source{[Item=\"Yearly_Summary\",Kind=\"Sheet\"]}[Data],",
+                "    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),",
+                "    TidyColumnNames = Table.TransformColumnNames(PromotedHeaders, each Text.Trim(_)),",
+                "    KeepColumns = Table.SelectColumns(TidyColumnNames, {\"Year\", \"Tourist_Arrivals\", \"Tourism_Earnings_USD_Mn\", \"Avg_Stay_Nights\", \"Hotel_Occupancy_Pct\"}, MissingField.Error),",
+                "    CleanText = KeepColumns,",
+                "    SetTypes = Table.TransformColumnTypes(CleanText, {{\"Year\", Int64.Type}, {\"Tourist_Arrivals\", Int64.Type}, {\"Tourism_Earnings_USD_Mn\", type number}, {\"Avg_Stay_Nights\", type number}, {\"Hotel_Occupancy_Pct\", type number}}),",
+                "    RemoveBlankRows = Table.SelectRows(SetTypes, each [Year] <> null),",
+                "    RemoveDuplicates = Table.Distinct(RemoveBlankRows)",
+                "in",
+                "    RemoveDuplicates"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Monthly_Arrivals",
+        "lineageTag": "19a44949-a4fe-4232-a0d6-0d7981d27b56",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "lineageTag": "5ebbae95-8e95-4efa-bdbe-a7df247548e0",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Month_No",
+            "dataType": "int64",
+            "sourceColumn": "Month_No",
+            "lineageTag": "2c4835bf-ed2a-433d-8b5f-8cf424b20da4",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Month",
+            "dataType": "string",
+            "sourceColumn": "Month",
+            "lineageTag": "0755165f-f86b-41da-a4c5-ca82722a0827",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Month_No"
+          },
+          {
+            "name": "Tourist_Arrivals",
+            "dataType": "int64",
+            "sourceColumn": "Tourist_Arrivals",
+            "lineageTag": "9612e3f2-349e-4833-a9a1-dea0f21385f3",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Month_Start",
+            "dataType": "dateTime",
+            "sourceColumn": "Month_Start",
+            "lineageTag": "f60c8ca9-9506-4218-8da2-19b72c917a75",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "mmm yyyy"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Monthly_Arrivals",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),",
+                "    Sheet = Source{[Item=\"Monthly_Arrivals\",Kind=\"Sheet\"]}[Data],",
+                "    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),",
+                "    TidyColumnNames = Table.TransformColumnNames(PromotedHeaders, each Text.Trim(_)),",
+                "    KeepColumns = Table.SelectColumns(TidyColumnNames, {\"Year\", \"Month_No\", \"Month\", \"Tourist_Arrivals\"}, MissingField.Error),",
+                "    CleanText = Table.TransformColumns(KeepColumns, {{\"Month\", each if _ = null then null else Text.Trim(Text.Clean(Text.From(_))), type text}}),",
+                "    SetTypes = Table.TransformColumnTypes(CleanText, {{\"Year\", Int64.Type}, {\"Month_No\", Int64.Type}, {\"Month\", type text}, {\"Tourist_Arrivals\", Int64.Type}}),",
+                "    RemoveBlankRows = Table.SelectRows(SetTypes, each [Year] <> null),",
+                "    RemoveDuplicates = Table.Distinct(RemoveBlankRows),",
+                "    AddMonthStart = Table.AddColumn(RemoveDuplicates, \"Month_Start\", each #date([Year], [Month_No], 1), type date)",
+                "in",
+                "    AddMonthStart"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Country_Arrivals",
+        "lineageTag": "acc7d9e2-2a0e-47e6-8376-bd836c3b368b",
+        "columns": [
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "lineageTag": "c6ce95a9-9bdc-47ae-a746-cc3ffa70d147",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "lineageTag": "9ea6f9f6-a799-44cc-a9d4-c9059b56c37b",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "lineageTag": "c1c1b8ff-7b58-456c-9d98-f8001269feff",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Tourist_Arrivals",
+            "dataType": "int64",
+            "sourceColumn": "Tourist_Arrivals",
+            "lineageTag": "ce1da2e3-8682-4bac-a557-cf3174289b31",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Country_Arrivals",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),",
+                "    Sheet = Source{[Item=\"Country_Arrivals\",Kind=\"Sheet\"]}[Data],",
+                "    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),",
+                "    TidyColumnNames = Table.TransformColumnNames(PromotedHeaders, each Text.Trim(_)),",
+                "    KeepColumns = Table.SelectColumns(TidyColumnNames, {\"Country\", \"Region\", \"Year\", \"Tourist_Arrivals\"}, MissingField.Error),",
+                "    CleanText = Table.TransformColumns(KeepColumns, {{\"Country\", each if _ = null then null else Text.Trim(Text.Clean(Text.From(_))), type text}, {\"Region\", each if _ = null then null else Text.Trim(Text.Clean(Text.From(_))), type text}}),",
+                "    SetTypes = Table.TransformColumnTypes(CleanText, {{\"Country\", type text}, {\"Region\", type text}, {\"Year\", Int64.Type}, {\"Tourist_Arrivals\", Int64.Type}}),",
+                "    RemoveBlankRows = Table.SelectRows(SetTypes, each [Year] <> null),",
+                "    RemoveDuplicates = Table.Distinct(RemoveBlankRows)",
+                "in",
+                "    RemoveDuplicates"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Visitor_Profile_2025",
+        "lineageTag": "9077f3a3-1c19-4fa0-987d-89b022a19973",
+        "columns": [
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "lineageTag": "6a109dd5-f040-4699-a186-003eab17e820",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Group",
+            "dataType": "string",
+            "sourceColumn": "Group",
+            "lineageTag": "19171b4c-13fa-4c1f-ad85-e43af1df5072",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Sort_Order"
+          },
+          {
+            "name": "Tourist_Arrivals",
+            "dataType": "int64",
+            "sourceColumn": "Tourist_Arrivals",
+            "lineageTag": "1547a1de-84e5-4e88-b890-94231310d75b",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "#,0"
+          },
+          {
+            "name": "Avg_Stay_Nights",
+            "dataType": "double",
+            "sourceColumn": "Avg_Stay_Nights",
+            "lineageTag": "4805ba07-b79e-4f15-ae45-ecdd248d37f5",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0.0"
+          },
+          {
+            "name": "Sort_Order",
+            "dataType": "int64",
+            "sourceColumn": "Sort_Order",
+            "lineageTag": "c94da6b7-ec1c-4299-af23-f92a28a0dd35",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Visitor_Profile_2025",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(ExcelFilePath), null, true),",
+                "    Sheet = Source{[Item=\"Visitor_Profile_2025\",Kind=\"Sheet\"]}[Data],",
+                "    PromotedHeaders = Table.PromoteHeaders(Sheet, [PromoteAllScalars=true]),",
+                "    TidyColumnNames = Table.TransformColumnNames(PromotedHeaders, each Text.Trim(_)),",
+                "    KeepColumns = Table.SelectColumns(TidyColumnNames, {\"Category\", \"Group\", \"Tourist_Arrivals\", \"Avg_Stay_Nights\"}, MissingField.Error),",
+                "    CleanText = Table.TransformColumns(KeepColumns, {{\"Category\", each if _ = null then null else Text.Trim(Text.Clean(Text.From(_))), type text}, {\"Group\", each if _ = null then null else Text.Trim(Text.Clean(Text.From(_))), type text}}),",
+                "    SetTypes = Table.TransformColumnTypes(CleanText, {{\"Category\", type text}, {\"Group\", type text}, {\"Tourist_Arrivals\", Int64.Type}, {\"Avg_Stay_Nights\", type number}}),",
+                "    RemoveBlankRows = Table.SelectRows(SetTypes, each [Group] <> null),",
+                "    RemoveDuplicates = Table.Distinct(RemoveBlankRows),",
+                "    AddSortOrder = Table.AddIndexColumn(RemoveDuplicates, \"Sort_Order\", 1, 1, Int64.Type)",
+                "in",
+                "    AddSortOrder"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Year",
+        "lineageTag": "0157dc6f-859c-40f2-bf40-b2da7d496902",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "lineageTag": "a64885e8-4c9f-43e5-ac84-64b0f41b2495",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Decade",
+            "dataType": "string",
+            "sourceColumn": "Decade",
+            "lineageTag": "7bdd46df-f7fc-45c8-863d-cdd003fb9ef8",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Year",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Years = Table.FromList({1990..2025}, Splitter.SplitByNothing(), {\"Year\"}),",
+                "    SetType = Table.TransformColumnTypes(Years, {{\"Year\", Int64.Type}}),",
+                "    AddDecade = Table.AddColumn(SetType, \"Decade\", each Text.From(Number.IntegerDivide([Year], 10) * 10) & \"s\", type text)",
+                "in",
+                "    AddDecade"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Month",
+        "lineageTag": "b6676aae-5d8f-441c-b93b-ed673f62facc",
+        "columns": [
+          {
+            "name": "Month_No",
+            "dataType": "int64",
+            "sourceColumn": "Month_No",
+            "lineageTag": "5074610c-ef29-4071-b1d2-7fb4e8c3794a",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Month_Name",
+            "dataType": "string",
+            "sourceColumn": "Month_Name",
+            "lineageTag": "b4291b84-9df9-4348-9702-55119a531125",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Month_No"
+          },
+          {
+            "name": "Month_Short",
+            "dataType": "string",
+            "sourceColumn": "Month_Short",
+            "lineageTag": "7d12bc20-522a-47bd-8f8b-5146ad974cdb",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "sortByColumn": "Month_No"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Month",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(",
+                "        type table [Month_No = Int64.Type, Month_Name = text, Month_Short = text],",
+                "        {",
+                "        {1, \"January\", \"Jan\"},\n        {2, \"February\", \"Feb\"},\n        {3, \"March\", \"Mar\"},\n        {4, \"April\", \"Apr\"},\n        {5, \"May\", \"May\"},\n        {6, \"June\", \"Jun\"},\n        {7, \"July\", \"Jul\"},\n        {8, \"August\", \"Aug\"},\n        {9, \"September\", \"Sep\"},\n        {10, \"October\", \"Oct\"},\n        {11, \"November\", \"Nov\"},\n        {12, \"December\", \"Dec\"}",
+                "        }",
+                "    )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Dim_Country",
+        "lineageTag": "d3667ccc-1e28-411c-971f-2c10a651dc8e",
+        "columns": [
+          {
+            "name": "Country",
+            "dataType": "string",
+            "sourceColumn": "Country",
+            "lineageTag": "633f978c-061f-4111-ac48-a92e8b87e5d4",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataCategory": "Country"
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "Region",
+            "lineageTag": "1979ba14-59a6-49ba-878d-8c9f3c8c4783",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Latitude",
+            "dataType": "double",
+            "sourceColumn": "Latitude",
+            "lineageTag": "a9ac1467-d54b-4e6d-8f72-7571914c9751",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0.00",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "Longitude",
+            "dataType": "double",
+            "sourceColumn": "Longitude",
+            "lineageTag": "5bde01de-abb5-4224-8c0d-145fad91ca20",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0.00",
+            "dataCategory": "Longitude"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Dim_Country",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Countries = Table.Distinct(Table.SelectColumns(Country_Arrivals, {\"Country\", \"Region\"})),",
+                "    Coordinates = #table(type table [Country = text, Latitude = number, Longitude = number], {{\"India\", 22.0, 79.0}, {\"United Kingdom\", 54.0, -2.0}, {\"Russian Federation\", 56.0, 50.0}, {\"Germany\", 51.2, 10.4}, {\"China\", 35.9, 104.2}, {\"France\", 46.6, 2.2}, {\"Australia\", -25.3, 133.8}, {\"Netherlands\", 52.1, 5.3}, {\"Maldives\", 3.2, 73.2}, {\"Poland\", 51.9, 19.1}, {\"United States\", 39.8, -98.6}, {\"Bangladesh\", 23.7, 90.4}, {\"Japan\", 36.2, 138.3}, {\"Canada\", 56.1, -106.3}, {\"Italy\", 41.9, 12.6}, {\"Spain\", 40.5, -3.7}, {\"Switzerland\", 46.8, 8.2}, {\"Israel\", 31.0, 34.9}, {\"Malaysia\", 4.2, 101.98}, {\"Pakistan\", 30.4, 69.3}}),",
+                "    Merged = Table.NestedJoin(Countries, {\"Country\"}, Coordinates, {\"Country\"}, \"Coord\", JoinKind.LeftOuter),",
+                "    Expanded = Table.ExpandTableColumn(Merged, \"Coord\", {\"Latitude\", \"Longitude\"})",
+                "in",
+                "    Expanded"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      },
+      {
+        "name": "Events",
+        "lineageTag": "d78bbf10-3d38-47fb-b210-0951b8bdae6d",
+        "columns": [
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "Year",
+            "lineageTag": "384dce16-8f81-431a-80f1-13e083d56579",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "formatString": "0"
+          },
+          {
+            "name": "Event",
+            "dataType": "string",
+            "sourceColumn": "Event",
+            "lineageTag": "9895aaaa-4463-49bc-b276-501609cdf416",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Event_Date",
+            "dataType": "string",
+            "sourceColumn": "Event_Date",
+            "lineageTag": "1b55bc4d-a388-43ff-aff9-04a6583ac9e6",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "Category",
+            "lineageTag": "a6c152a7-3c03-4a16-925b-1e0d959041fd",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Source",
+            "dataType": "string",
+            "sourceColumn": "Source",
+            "lineageTag": "02074bc7-d8b2-472f-b8da-db0d0593e8a6",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Published",
+            "dataType": "string",
+            "sourceColumn": "Published",
+            "lineageTag": "a41454ad-16a6-4f51-8d4b-fc757f3e7ff0",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "Link",
+            "dataType": "string",
+            "sourceColumn": "Link",
+            "lineageTag": "a4aa3a16-34df-440b-9d5b-83bff4fb001d",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataCategory": "WebUrl"
+          },
+          {
+            "name": "Label",
+            "dataType": "string",
+            "sourceColumn": "Label",
+            "lineageTag": "96f1e1fa-39f6-4124-890b-99d0a7d0a09a",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Events",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(",
+                "        type table [Year = Int64.Type, Event = text, Event_Date = text, Category = text, Source = text, Published = text, Link = text, Label = text],",
+                "        {",
+                "        {2004, \"Indian Ocean tsunami\", \"26 Dec 2004\", \"Natural disaster\", \"ADB, JBIC & World Bank: Sri Lanka 2005 Post-Tsunami Recovery Program, Preliminary Damage and Needs Assessment\", \"Jan 2005\", \"https://www.gfdrr.org/sites/default/files/publication/pda-2005-srilanka.pdf\", \"2004  Indian Ocean tsunami\"},\n        {2009, \"End of the civil war\", \"May 2009\", \"Conflict\", \"World Bank: 2010 Sri Lanka Economic Update\", \"14 May 2010\", \"https://www.worldbank.org/en/news/feature/2010/05/14/2010-sri-lanka-economic-update\", \"2009  End of the civil war\"},\n        {2019, \"Easter Sunday attacks\", \"21 Apr 2019\", \"Security\", \"Central Bank of Sri Lanka: Annual Report 2019, Box 9 The Impact of the Easter Sunday Attacks\", \"2020\", \"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2019/en/13_Box_09.pdf\", \"2019  Easter Sunday attacks\"},\n        {2020, \"COVID-19 border closure\", \"18 Mar 2020 to 21 Jan 2021\", \"Pandemic\", \"SLTDA: Monthly Tourist Arrivals Report, January 2021\", \"Feb 2021\", \"https://sltda.gov.lk/storage/common_media/Arrivals%20Report%20January%202021%20%20final%2043543704035.pdf\", \"2020  COVID-19 border closure\"},\n        {2022, \"Economic crisis\", \"2022\", \"Economic\", \"Central Bank of Sri Lanka: Annual Report 2022, Chapter 2\", \"27 Apr 2023\", \"https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2022/en/6_Chapter_02.pdf\", \"2022  Economic crisis\"},\n        {2023, \"Tourism recovery begins\", \"2023 onwards\", \"Recovery\", \"SLTDA: Year in Review 2025\", \"2 Apr 2026\", \"https://www.sltda.gov.lk/storage/common_media/Year_in_Review_2025_Final_updated_Report_2026_04_02.pdf\", \"2023  Tourism recovery begins\"}",
+                "        }",
+                "    )",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "ab8c6cf2-dbbf-4aa3-9fc1-dd366385f4f0",
+        "fromTable": "Yearly_Summary",
+        "fromColumn": "Year",
+        "toTable": "Dim_Year",
+        "toColumn": "Year"
+      },
+      {
+        "name": "9c938e66-0937-4a40-b994-216d23ce240e",
+        "fromTable": "Monthly_Arrivals",
+        "fromColumn": "Year",
+        "toTable": "Dim_Year",
+        "toColumn": "Year"
+      },
+      {
+        "name": "3fa2610a-19a9-420d-bb9f-10169502eb3e",
+        "fromTable": "Country_Arrivals",
+        "fromColumn": "Year",
+        "toTable": "Dim_Year",
+        "toColumn": "Year"
+      },
+      {
+        "name": "93384358-14f4-449f-9f3e-d4c8b6eb5a2a",
+        "fromTable": "Events",
+        "fromColumn": "Year",
+        "toTable": "Dim_Year",
+        "toColumn": "Year"
+      },
+      {
+        "name": "e96fb72f-a630-42fc-9d6a-ba2ed1a1c95a",
+        "fromTable": "Monthly_Arrivals",
+        "fromColumn": "Month_No",
+        "toTable": "Dim_Month",
+        "toColumn": "Month_No"
+      },
+      {
+        "name": "bdee7abe-166f-47ff-b894-d1196f52fe0d",
+        "fromTable": "Country_Arrivals",
+        "fromColumn": "Country",
+        "toTable": "Dim_Country",
+        "toColumn": "Country"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ExcelFilePath",
+        "kind": "m",
+        "lineageTag": "7afdc29f-fdc0-4b00-870d-4a70018b71fb",
+        "expression": "\"C:\\SL_Tourism\\Sri_Lanka_Tourism_Data_1990-2025.xlsx\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ExcelFilePath\", \"_Measures\", \"Yearly_Summary\", \"Monthly_Arrivals\", \"Country_Arrivals\", \"Visitor_Profile_2025\", \"Dim_Year\", \"Dim_Month\", \"Dim_Country\", \"Events\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      }
+    ]
+  }
+}

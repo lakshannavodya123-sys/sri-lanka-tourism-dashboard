@@ -1,0 +1,181 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "04013f99c27b12813e7f",
+  "position": {
+    "x": 40,
+    "y": 162,
+    "z": 10000,
+    "height": 420,
+    "width": 905,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "PRIMARY DATASET (PROVIDED EXCEL WORKBOOK)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#F5B942",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sri_Lanka_Tourism_Data_1990-2025.xlsx (eLearning.lk Power BI assignment, Section A). Sheets used: Yearly_Summary, Monthly_Arrivals, Country_Arrivals and Visitor_Profile_2025.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Compiled in the workbook from: SLTDA Annual Statistical Report 2023, Tables 14 and 15 (https://www.sltda.gov.lk/storage/common_media/Annual_Statistical_Report_2023.pdf); SLTDA Year in Review 2025, published 2 Apr 2026 (https://www.sltda.gov.lk/storage/common_media/Year_in_Review_2025_Final_updated_Report_2026_04_02.pdf); Central Bank of Sri Lanka (2024 earnings); Advocata Institute tourism dataset (https://data.advocata.org/data-set/tourism-data/).",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Data notes from the workbook: hotel occupancy is not published for 2024-2025 (left blank, not zero); 2017-2023 figures were provisional; 2020 monthly figures add to 507,311 vs the official yearly 507,704; SLTDA counts Australia under Asia; average stay in the 2025 profile exists only for region and purpose.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152033'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

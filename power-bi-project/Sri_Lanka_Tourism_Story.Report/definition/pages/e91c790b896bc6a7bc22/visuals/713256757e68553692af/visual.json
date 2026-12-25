@@ -1,0 +1,229 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "713256757e68553692af",
+  "position": {
+    "x": 975,
+    "y": 162,
+    "z": 11000,
+    "height": 420,
+    "width": 905,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "EXTERNAL SOURCES (HISTORICAL EVENTS ONLY, NOT PART OF THE EXCEL DATASET)",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#F5B942",
+                      "fontFamily": "Segoe UI",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "2004 Indian Ocean tsunami (26 Dec 2004): ADB, JBIC & World Bank, Sri Lanka 2005 Post-Tsunami Recovery Program, Preliminary Damage and Needs Assessment, Jan 2005. https://www.gfdrr.org/sites/default/files/publication/pda-2005-srilanka.pdf",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "End of the civil war (May 2009): World Bank, 2010 Sri Lanka Economic Update, 14 May 2010. https://www.worldbank.org/en/news/feature/2010/05/14/2010-sri-lanka-economic-update",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Easter Sunday attacks (21 Apr 2019): Central Bank of Sri Lanka, Annual Report 2019, Box 9. https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2019/en/13_Box_09.pdf",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "COVID-19 border closure (18 Mar 2020 to 21 Jan 2021): SLTDA, Monthly Tourist Arrivals Report January 2021, Feb 2021. https://sltda.gov.lk/storage/common_media/Arrivals%20Report%20January%202021%20%20final%2043543704035.pdf",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Economic crisis (2022): Central Bank of Sri Lanka, Annual Report 2022, Chapter 2, 27 Apr 2023. https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2022/en/6_Chapter_02.pdf",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Recovery from 2023: SLTDA, Year in Review 2025, 2 Apr 2026 (link above).",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Map positions: approximate country centre points, used only to place bubbles.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#C3CCD9",
+                      "fontFamily": "Segoe UI"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#152033'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
